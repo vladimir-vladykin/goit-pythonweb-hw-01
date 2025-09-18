@@ -6,6 +6,7 @@ class Car:
     def start_engine(self):
         print(f"{self.make} {self.model}: Двигун запущено")
 
+
 class Motorcycle:
     def __init__(self, make, model):
         self.make = make
@@ -13,6 +14,7 @@ class Motorcycle:
 
     def start_engine(self):
         print(f"{self.make} {self.model}: Мотор заведено")
+
 
 # Використання
 vehicle1 = Car("Toyota", "Corolla")
