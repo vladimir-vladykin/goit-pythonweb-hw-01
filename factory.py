@@ -9,21 +9,23 @@ class Vehicle(ABC):
 
 
 class Car(Vehicle):
-    def __init__(self, make, model):
+    def __init__(self, make, model, spec):
         self.make = make
         self.model = model
+        self.spec = spec
 
     def start_engine(self):
-        print(f"{self.make} {self.model}: Двигун запущено")
+        print(f"{self.make} {self.model} {self.spec}: Двигун запущено")
 
 
 class Motorcycle(Vehicle):
-    def __init__(self, make, model):
+    def __init__(self, make, model, spec):
         self.make = make
         self.model = model
+        self.spec = spec
 
     def start_engine(self):
-        print(f"{self.make} {self.model}: Мотор заведено")
+        print(f"{self.make} {self.model} {self.spec}: Мотор заведено")
 
 
 class VehicleFactory(ABC):
@@ -39,25 +41,33 @@ class VehicleFactory(ABC):
 
 class USVehicleFactory(VehicleFactory):
 
+    SPEC = "US Spec"
+
     def create_car(self, make, model) -> Car:
-        pass
+        return Car(make, model, USVehicleFactory.SPEC)
 
     def create_motorcycle(self, make, model) -> Motorcycle:
-        pass
+        return Motorcycle(make, model, USVehicleFactory.SPEC)
 
 
 class EUVehicleFactory(VehicleFactory):
 
+    SPEC = "EU Spec"
+
     def create_car(self, make, model) -> Car:
-        pass
+        return Car(make, model, EUVehicleFactory.SPEC)
 
     def create_motorcycle(self, make, model) -> Motorcycle:
-        pass
+        return Motorcycle(make, model, EUVehicleFactory.SPEC)
 
 
-# Використання
-vehicle1 = Car("Toyota", "Corolla")
-vehicle1.start_engine()
+def main():
+    vehicle1 = USVehicleFactory().create_car("Toyota", "Corolla")
+    vehicle1.start_engine()
 
-vehicle2 = Motorcycle("Harley-Davidson", "Sportster")
-vehicle2.start_engine()
+    vehicle2 = EUVehicleFactory().create_motorcycle("Harley-Davidson", "Sportster")
+    vehicle2.start_engine()
+
+
+if __name__ == "__main__":
+    main()
