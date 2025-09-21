@@ -10,7 +10,7 @@ class Vehicle(ABC):
 
 
 class Car(Vehicle):
-    def __init__(self, make, model, spec):
+    def __init__(self, make: str, model: str, spec: str):
         self.make = make
         self.model = model
         self.spec = spec
@@ -20,7 +20,7 @@ class Car(Vehicle):
 
 
 class Motorcycle(Vehicle):
-    def __init__(self, make, model, spec):
+    def __init__(self, make: str, model: str, spec: str):
         self.make = make
         self.model = model
         self.spec = spec
@@ -32,11 +32,11 @@ class Motorcycle(Vehicle):
 class VehicleFactory(ABC):
 
     @abstractmethod
-    def create_car(self, make, model) -> Car:
+    def create_car(self, make: str, model: str) -> Car:
         pass
 
     @abstractmethod
-    def create_motorcycle(self, make, model) -> Motorcycle:
+    def create_motorcycle(self, make: str, model: str) -> Motorcycle:
         pass
 
 
@@ -44,10 +44,10 @@ class USVehicleFactory(VehicleFactory):
 
     SPEC = "US Spec"
 
-    def create_car(self, make, model) -> Car:
+    def create_car(self, make: str, model: str) -> Car:
         return Car(make, model, USVehicleFactory.SPEC)
 
-    def create_motorcycle(self, make, model) -> Motorcycle:
+    def create_motorcycle(self, make: str, model: str) -> Motorcycle:
         return Motorcycle(make, model, USVehicleFactory.SPEC)
 
 
@@ -55,10 +55,10 @@ class EUVehicleFactory(VehicleFactory):
 
     SPEC = "EU Spec"
 
-    def create_car(self, make, model) -> Car:
+    def create_car(self, make: str, model: str) -> Car:
         return Car(make, model, EUVehicleFactory.SPEC)
 
-    def create_motorcycle(self, make, model) -> Motorcycle:
+    def create_motorcycle(self, make: str, model: str) -> Motorcycle:
         return Motorcycle(make, model, EUVehicleFactory.SPEC)
 
 
