@@ -1,5 +1,6 @@
 from abc import ABC, abstractmethod
 from typing import List
+import logging
 
 
 class Book:
@@ -58,10 +59,14 @@ class LibraryManager:
     def show_books(self):
         books = self.library.get_books()
         for book in books:
-            print(f"Title: {book.title}, Author: {book.author}, Year: {book.year}")
+            logging.info(
+                f"Title: {book.title}, Author: {book.author}, Year: {book.year}"
+            )
 
 
 def main():
+    logging.basicConfig(format="%(asctime)s %(message)s", level=logging.INFO)
+
     library = Library()
     manager = LibraryManager(library)
 
@@ -81,7 +86,7 @@ def main():
         elif command == "exit":
             break
         else:
-            print("Invalid command. Please try again.")
+            logging.info("Invalid command. Please try again.")
 
 
 if __name__ == "__main__":
